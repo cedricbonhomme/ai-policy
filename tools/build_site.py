@@ -227,7 +227,12 @@ def document(body: str, sections: list[tuple[str, str]], source: str) -> str:
     edit = f"{REPOSITORY}/blob/{BRANCH}/{source}"
     return (
         '<div class="wrap document">\n'
-        f'<nav class="contents" aria-label="On this page"><p>On this page</p><ol>{contents}</ol></nav>\n'
+        + (
+            f'<nav class="contents" aria-label="On this page"><p>On this page</p><ol>{contents}</ol></nav>\n'
+            if sections
+            else '<div class="contents"></div>\n'  # a document without sections keeps its column
+        )
+        +
         f'<main class="prose">\n{body}'
         f'<p class="source">This page is <a href="{edit}"><code>{source}</code></a> of the repository, rendered as it is.</p>\n'
         "</main>\n</div>"
@@ -332,7 +337,7 @@ def build(output: Path, url: str) -> int:
         encoding="utf-8",
     )
 
-    for name in ("style.css", "favicon.svg"):
+    for name in ("style.css", "theme.js", "favicon.svg"):
         shutil.copy(SOURCES / name, output / name)
     for pattern in PUBLISHED:
         for file in sorted(ROOT.glob(pattern)):
