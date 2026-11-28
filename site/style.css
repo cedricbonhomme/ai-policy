@@ -54,6 +54,7 @@ code, pre { font-family: var(--mono); font-size: 0.875em; }
 .menu a { color: var(--ink-2); text-decoration: none; padding: 4px 0; border-bottom: 2px solid transparent; }
 .menu a:hover { color: var(--ink); }
 .menu a[aria-current="page"] { color: var(--ink); border-bottom-color: var(--accent); }
+.menu a.sibling { color: var(--link); font-weight: 600; }
 
 .footer { margin-top: 72px; border-top: 1px solid var(--border); padding: 24px 0 40px; font-size: 14px; color: var(--ink-2); }
 .footer p { margin: 0 0 6px; max-width: 86ch; }
@@ -76,6 +77,13 @@ code, pre { font-family: var(--mono); font-size: 0.875em; }
 .file pre { margin: 0; padding: 16px; overflow-x: auto; font-size: 12.5px; line-height: 1.6; }
 .yaml .k { color: var(--link); }
 .yaml .c { color: var(--muted); }
+
+.in-use { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 40px; margin-top: 48px; padding: 20px 24px; background: var(--surface); border: 1px solid var(--border); border-left: 4px solid var(--accent); border-radius: 10px; }
+.in-use > div { flex: 1 1 420px; }
+.in-use h2 { margin: 0 0 4px; font-size: 19px; }
+.in-use p { margin: 0; color: var(--ink-2); max-width: 70ch; }
+.in-use code { color: var(--ink); }
+.in-use .button { white-space: nowrap; }
 
 .home section { margin-top: 64px; }
 .home section > h2 { margin: 0 0 6px; font-size: 24px; letter-spacing: -0.01em; }
