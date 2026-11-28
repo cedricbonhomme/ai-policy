@@ -1,0 +1,71 @@
+<main class="wrap">
+  <div class="hero">
+    <div class="pitch">
+      <h1>Your project's AI rules, in a file agents can read</h1>
+      <p class="lede"><code>ai-policy.yaml</code> is a small file a project keeps in its repository to declare what it permits in AI-assisted contributions. Coding agents, CI checks and aggregators read it before they act, so they follow the project's own rules instead of their tools' defaults.</p>
+      <p class="actions"><a class="button" href="writing-a-policy.html">Write your policy</a><a href="specification.html">Read the specification</a></p>
+      <p class="status"><strong>Early proposal.</strong> The design is not settled, and the answers to the <a href="specification.html#open-questions">open questions</a> will change its fields.</p>
+    </div>
+    <figure class="file">
+      <figcaption><span class="name">ai-policy.yaml</span><a href="{{preset_source}}">{{preset_file}}</a></figcaption>
+      <pre><code class="yaml">{{preset}}</code></pre>
+    </figure>
+  </div>
+
+  <section>
+    <h2>Four questions the file answers</h2>
+    <p class="sub">Every field is optional. The file states the broad shape of a policy and points at the project's prose policy for the detail.</p>
+    <dl class="questions">
+      <div><dt>Is AI-generated work accepted?</dt><dd><code>stance</code>, by default and for each kind of content: code, documentation, translations, media, discussion.</dd></div>
+      <div><dt>Must its use be disclosed?</dt><dd><code>disclosure</code>, and <code>disclosureFormat</code> for how: a commit trailer, a pull request template, free text.</dd></div>
+      <div><dt>May an autonomous agent open a pull request?</dt><dd><code>autonomousAgents</code>, a separate question from the stance.</dd></div>
+      <div><dt>What may AI do in review?</dt><dd><code>review</code>: whether AI may help a reviewer, and whether a person must make the decision.</dd></div>
+    </dl>
+    <p class="more"><a href="specification.html#the-format-in-brief">Every field, in brief</a></p>
+  </section>
+
+  <section>
+    <h2>Who reads it</h2>
+    <div class="readers">
+      <div>
+        <h3>Coding agents</h3>
+        <p>Before it opens a pull request, an agent reads the file the way a crawler reads <code>robots.txt</code>: may I contribute generated code here, must I disclose it, may an agent open this pull request at all?</p>
+        <p><a href="specification.html#coding-agents-read-the-file-before-opening-a-pull-request">The pre-flight check</a></p>
+      </div>
+      <div>
+        <h3>CI checks and aggregators</h3>
+        <p><a href="https://www.saywhichai.org/">Say which AI</a>, the first consumer, reads the file of each project it follows and shows what the file states beside what the project's commits declare.</p>
+        <p><a href="specification.html#resolution">How a consumer applies the file</a></p>
+      </div>
+      <div>
+        <h3>Maintainers and contributors</h3>
+        <p>Maintainers settle their policy one question at a time. Contributors see what is allowed before they put in the work.</p>
+        <p><a href="specification.html#how-the-file-helps-maintainers-and-contributors">What it does for people</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Start from a preset</h2>
+    <p class="sub">If you already know where you stand, copy the matching file to the root of your repository as <code>ai-policy.yaml</code>. A repository without the file has declared no policy.</p>
+    {{presets}}
+    <p class="more">Still working it out? <a href="writing-a-policy.html#working-it-out">The guide takes the decisions in order</a>, and open questions can stay open.</p>
+  </section>
+
+  <section>
+    <h2>For builders of tools</h2>
+    <p class="sub">The files a reader of the format needs, published here as they are in the repository.</p>
+    <ul class="files">
+      <li><a href="ai-policy.schema.json"><code>ai-policy.schema.json</code></a><span>The schema that checks a file's shape, as JSON Schema 2020-12. Also as <a href="ai-policy.schema.yaml">YAML</a>, the form it is maintained in.</span></li>
+      <li><a href="ai-policy.example.yaml"><code>ai-policy.example.yaml</code></a><span>Every field, with a comment explaining it.</span></li>
+      <li><a href="specification.html#placement"><code>Placement</code></a><span>Where the file is found, and the plain YAML it keeps to, so that a small reader can parse it without a full YAML library.</span></li>
+      <li><a href="specification.html#questions-for-agent-tooling-builders"><code>Feedback wanted</code></a><span>Whether this shape suits agents, whether agent tooling would read the file, and what the smallest working reader would be.</span></li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>The evidence</h2>
+    <p class="sub">The format is tested against real open source AI-contribution policies. Every settled policy surveyed fits it at the level of its stance and main limits.</p>
+    <p class="more"><a href="coverage.html">The coverage survey</a> · <a href="machine-readability.html">The machine-readability evaluation</a></p>
+  </section>
+</main>

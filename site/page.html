@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{title}}</title>
+<meta name="description" content="{{description}}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ai-policy.yaml">
+<meta property="og:title" content="{{title}}">
+<meta property="og:description" content="{{description}}">
+{{head}}
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#f9f9f7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d0d0d" media="(prefers-color-scheme: dark)">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="{{kind}}">
+<a class="skip" href="#content">Skip to the content</a>
+<header class="masthead">
+  <div class="wrap masthead-row">
+    <p class="brand"><a href="./"><img src="favicon.svg" alt="" width="24" height="24">ai-policy.yaml</a></p>
+    <nav class="menu" aria-label="Site">
+      {{menu}}
+      <a href="{{repository}}">Source</a>
+    </nav>
+  </div>
+</header>
+
+<div id="content">
+{{main}}
+</div>
+
+<footer class="footer">
+  <div class="wrap">
+    <p>Lukas Kahwe Smith created the format, its survey of policies and its presets in <a href="https://codeberg.org/open-source-ecosystem/ai-policy">open-source-ecosystem/ai-policy</a> on Codeberg. The work continues in <a href="{{repository}}">cedricbonhomme/ai-policy</a>, where this site is built from.</p>
+    <p>Prose under <a href="{{repository}}/blob/main/LICENSE-CC-BY-4.0">CC BY 4.0</a>; the schema, the examples and the tooling under <a href="{{repository}}/blob/main/LICENSE-MIT">MIT</a>. Read by <a href="https://www.saywhichai.org/">Say which AI</a>.</p>
+  </div>
+</footer>
+</body>
+</html>
