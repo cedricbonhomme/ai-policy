@@ -136,7 +136,7 @@ A consumer resolves the effective policy for a contribution by its **`scope`** (
 
 ## Questions for agent-tooling builders
 
-Not "please ratify a standard." **Adoption first**, the [`FUNDING.yml`](#prior-art-related-work) model: a tiny file wins by having a *consumer*, not by being standardized. The questions that matter:
+Not "please ratify a standard." **Adoption first**, the [`FUNDING.yml`](#prior-art--related-work) model: a tiny file wins by having a *consumer*, not by being standardized. The questions that matter:
 
 1. Is this the right *shape* for an agent to consume?
 2. Would agent tooling actually read a conventional repo file like this, natively or via an MCP server?
